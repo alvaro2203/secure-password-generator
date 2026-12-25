@@ -28,10 +28,10 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - `ensurePasswordCriteria()` reemplaza posiciones aleatorias sin evitar colisiones: en contraseñas cortas (4–6 caracteres) un carácter obligatorio puede sobrescribir a otro y perder la garantía de incluir todos los tipos seleccionados.
   - Fallback silencioso a `Math.random()` si `window.crypto` no está disponible, contradiciendo la promesa de seguridad criptográfica.
 - **Acciones:**
-  - [ ] Implementar *rejection sampling* en `getSecureRandomInt(max)` usando `Uint32Array` para distribución estrictamente uniforme.
-  - [ ] Construir la contraseña añadiendo primero un carácter obligatorio por cada conjunto activo, completar el resto desde el pool combinado y aplicar Fisher-Yates (eliminando cualquier posibilidad de sobrescritura).
-  - [ ] Eliminar el fallback silencioso a `Math.random()` (lanzar error controlado y mostrar aviso en el toast).
-  - [ ] Exportar `CHARACTER_SETS` o una función utilitaria para compartir el tamaño real del conjunto de símbolos.
+  - [x] Implementar *rejection sampling* en `getSecureRandomInt(max)` usando `Uint32Array` para distribución estrictamente uniforme.
+  - [x] Construir la contraseña añadiendo primero un carácter obligatorio por cada conjunto activo, completar el resto desde el pool combinado y aplicar Fisher-Yates (eliminando cualquier posibilidad de sobrescritura).
+  - [x] Eliminar el fallback silencioso a `Math.random()` (lanzar error controlado y mostrar aviso en el toast).
+  - [x] Exportar `CHARACTER_SETS` o una función utilitaria para compartir el tamaño real del conjunto de símbolos.
 - **Criterio de aceptación:** En 10.000 pruebas de longitud 4 con todos los tipos activos, el 100% contiene al menos 1 minúscula, 1 mayúscula, 1 número y 1 símbolo.
 
 ### 2. Unificar y corregir el cálculo de entropía y fortaleza
