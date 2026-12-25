@@ -40,9 +40,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - `getCharsetSize()` suma `32` para símbolos, pero `CHARACTER_SETS.specialChars` contiene **26** caracteres (`!@#$%^&*()_+-=[]{}|;:,.<>?`), inflando los bits de entropía y el tiempo estimado de crackeo.
   - `StrengthIndicator.astro` duplica `getPoolSize()` en lugar de consumir el cálculo centralizado.
 - **Acciones:**
-  - [ ] Alinear el tamaño del conjunto de símbolos con la longitud real de `CHARACTER_SETS.specialChars` (o contarlo dinámicamente).
-  - [ ] Devolver `entropy` y `charsetSize` desde `calculatePasswordStrength()` en `PasswordStrengthResult`.
-  - [ ] Eliminar `getPoolSize()` duplicado en `StrengthIndicator.astro` y consumir los valores devueltos por `calculatePasswordStrength()`.
+  - [x] Alinear el tamaño del conjunto de símbolos con la longitud real de `CHARACTER_SETS.specialChars` (o contarlo dinámicamente).
+  - [x] Devolver `entropy` y `charsetSize` desde `calculatePasswordStrength()` en `PasswordStrengthResult`.
+  - [x] Eliminar `getPoolSize()` duplicado en `StrengthIndicator.astro` y consumir los valores devueltos por `calculatePasswordStrength()`.
 - **Criterio de aceptación:** Los bits de entropía y el tamaño del pool mostrados en la UI coinciden exactamente con el cálculo matemático sobre el conjunto real de caracteres.
 
 ### 3. Eliminar pantalla oculta (FOUC) y destello de tema al cargar

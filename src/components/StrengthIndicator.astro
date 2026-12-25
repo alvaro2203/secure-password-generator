@@ -186,15 +186,6 @@
 <script>
   import { calculatePasswordStrength } from "../utils/passwordStrength";
 
-  function getPoolSize(password: string): number {
-    let size = 0;
-    if (/[a-z]/.test(password)) size += 26;
-    if (/[A-Z]/.test(password)) size += 26;
-    if (/[0-9]/.test(password)) size += 10;
-    if (/[^a-zA-Z0-9]/.test(password)) size += 32;
-    return size;
-  }
-
   const LEVEL_STYLES = {
     "Very Weak": {
       bar: "bg-red-500",
@@ -240,8 +231,6 @@
 
   function updateStrengthIndicator(password: string) {
     const result = calculatePasswordStrength(password);
-    const pool = password ? getPoolSize(password) : 0;
-    const entropy = password && pool > 0 ? Math.round(password.length * Math.log2(pool)) : 0;
 
     const strengthLevel = document.getElementById("strength-level");
     const strengthBar = document.getElementById("strength-bar");
@@ -279,8 +268,8 @@
     if (strengthSummary) {
       strengthSummary.textContent = password ? style.summary : "Strength score";
     }
-    if (entropyEl) entropyEl.textContent = `${entropy} bits`;
-    if (poolEl) poolEl.textContent = `${pool} chars`;
+    if (entropyEl) entropyEl.textContent = `${result.entropy} bits`;
+    if (poolEl) poolEl.textContent = `${result.charsetSize} chars`;
     if (lengthEl) lengthEl.textContent = `${password.length} chars`;
 
     [strengthBar, strengthBarTop].forEach((bar) => {

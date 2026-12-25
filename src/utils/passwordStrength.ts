@@ -5,32 +5,38 @@
  * based on various criteria including length, character diversity, and entropy.
  */
 
+import { CHARACTER_SETS } from './passwordGenerator';
+
 export interface PasswordStrengthResult {
   score: number; // 0-100
   level: 'Very Weak' | 'Weak' | 'Fair' | 'Good' | 'Strong' | 'Very Strong';
   feedback: string[];
   estimatedCrackTime: string;
+  entropy: number; // Rounded bits of entropy
+  charsetSize: number; // Effective character pool size
 }
 
 /**
  * Calculates the entropy of a password based on character set size and length
  */
-function calculateEntropy(password: string): number {
-  const charsetSize = getCharsetSize(password);
+function calculateEntropy(password: string, charsetSize: number): number {
+  if (!password.length || charsetSize <= 0) {
+    return 0;
+  }
   return password.length * Math.log2(charsetSize);
 }
 
 /**
- * Determines the character set size based on password content
+ * Determines the character set size based on the real configured CHARACTER_SETS
  */
 function getCharsetSize(password: string): number {
   let size = 0;
-  
-  if (/[a-z]/.test(password)) size += 26; // lowercase
-  if (/[A-Z]/.test(password)) size += 26; // uppercase
-  if (/[0-9]/.test(password)) size += 10; // numbers
-  if (/[^a-zA-Z0-9]/.test(password)) size += 32; // special characters (approximate)
-  
+
+  if (/[a-z]/.test(password)) size += CHARACTER_SETS.lowercase.length;
+  if (/[A-Z]/.test(password)) size += CHARACTER_SETS.uppercase.length;
+  if (/[0-9]/.test(password)) size += CHARACTER_SETS.numbers.length;
+  if (/[^a-zA-Z0-9]/.test(password)) size += CHARACTER_SETS.specialChars.length;
+
   return size;
 }
 
@@ -141,12 +147,15 @@ export function calculatePasswordStrength(password: string): PasswordStrengthRes
       score: 0,
       level: 'Very Weak',
       feedback: ['Enter a password'],
-      estimatedCrackTime: 'Instant'
+      estimatedCrackTime: 'Instant',
+      entropy: 0,
+      charsetSize: 0
     };
   }
   
   // Calculate entropy-based score (0-70 points)
-  const entropy = calculateEntropy(password);
+  const charsetSize = getCharsetSize(password);
+  const entropy = calculateEntropy(password, charsetSize);
   let score = Math.min(70, entropy * 1.5);
   
   // Length bonus (0-15 points)
@@ -183,6 +192,8 @@ export function calculatePasswordStrength(password: string): PasswordStrengthRes
     score: Math.round(score),
     level,
     feedback: generateFeedback(password, score),
-    estimatedCrackTime: estimateCrackTime(entropy)
+    estimatedCrackTime: estimateCrackTime(entropy),
+    entropy: Math.round(entropy),
+    charsetSize
   };
 }
