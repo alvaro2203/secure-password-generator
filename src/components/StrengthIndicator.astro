@@ -1,91 +1,260 @@
 ---
 // Password Strength Indicator Component
-// Displays visual feedback about password strength with detailed analysis
+// Clean Security Analysis panel with status badge, score meter, cryptographic metrics, and checklist
 ---
 
-<div
-  class="mt-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700"
-  role="region"
-  aria-labelledby="strength-heading"
->
-  <div class="flex items-center justify-between mb-2">
-    <span
-      id="strength-heading"
-      class="text-sm font-medium text-gray-700 dark:text-gray-300"
-      >Password Strength</span
-    >
-    <span
-      id="strength-level"
-      class="text-sm font-semibold text-gray-900 dark:text-white"
-      aria-live="polite">-</span
-    >
-  </div>
-
-  <!-- Strength Bar -->
-  <div
-    class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700 mb-2"
-    role="progressbar"
-    aria-labelledby="strength-heading"
-    aria-valuenow="0"
-    aria-valuemin="0"
-    aria-valuemax="100"
-  >
-    <div
-      id="strength-bar"
-      class="h-2 rounded-full transition-all duration-500 ease-in-out"
-      style="width: 0%"
-      aria-hidden="true"
-    >
+<div class="h-full flex flex-col justify-between gap-4">
+  <div class="space-y-3.5">
+    <!-- Header Row -->
+    <div class="flex items-center justify-between gap-2">
+      <h2
+        id="results-heading"
+        class="text-base font-semibold text-gray-900 dark:text-white"
+      >
+        Security Analysis
+      </h2>
+      <span
+        id="strength-level"
+        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300 border border-gray-200 dark:border-gray-700 transition-colors duration-300"
+        aria-live="polite"
+      >
+        -
+      </span>
     </div>
-  </div>
 
-  <!-- Strength Score -->
-  <div
-    class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-2"
-  >
-    <span>Score: <span id="strength-score" aria-live="polite">0</span>/100</span
-    >
-    <span>Crack Time: <span id="crack-time" aria-live="polite">-</span></span>
-  </div>
-
-  <!-- Feedback List -->
-  <div
-    id="strength-feedback"
-    class="hidden"
-    role="region"
-    aria-labelledby="feedback-heading"
-  >
+    <!-- Score & Progress Bar -->
     <div
-      id="feedback-heading"
-      class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1"
+      role="region"
+      aria-labelledby="strength-heading"
+      class="space-y-2.5"
     >
-      Suggestions:
+      <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline gap-1.5">
+          <span
+            id="strength-score"
+            class="text-3xl font-bold tabular-nums tracking-tight text-gray-900 dark:text-white"
+            aria-live="polite"
+          >
+            0
+          </span>
+          <span class="text-sm font-medium text-gray-400 dark:text-gray-500">
+            / 100
+          </span>
+        </div>
+        <span
+          id="strength-summary"
+          class="text-xs font-medium text-gray-500 dark:text-gray-400"
+        >
+          Strength score
+        </span>
+      </div>
+
+      <span id="strength-heading" class="sr-only">Password Strength</span>
+      <div
+        class="w-full h-2.5 rounded-full bg-gray-200/90 dark:bg-gray-800 overflow-hidden"
+        role="progressbar"
+        aria-labelledby="strength-heading"
+        aria-valuenow="0"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div
+          id="strength-bar"
+          class="h-full rounded-full transition-all duration-500 ease-out bg-gray-300 dark:bg-gray-700"
+          style="width: 0%"
+          aria-hidden="true"
+        >
+        </div>
+      </div>
     </div>
-    <ul
-      id="feedback-list"
-      class="text-xs text-gray-600 dark:text-gray-400 space-y-1"
+
+    <!-- 2x2 Cryptographic Metrics Grid -->
+    <div class="grid grid-cols-2 gap-2.5">
+      <div
+        class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
+      >
+        <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          Crack Time
+        </div>
+        <div
+          id="crack-time"
+          class="text-sm font-semibold text-gray-900 dark:text-white truncate"
+          aria-live="polite"
+        >
+          -
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
+      >
+        <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          Entropy
+        </div>
+        <div
+          id="entropy-value"
+          class="text-sm font-semibold tabular-nums text-gray-900 dark:text-white"
+          aria-live="polite"
+        >
+          0 bits
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
+      >
+        <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          Character Pool
+        </div>
+        <div
+          id="pool-size"
+          class="text-sm font-semibold tabular-nums text-gray-900 dark:text-white"
+          aria-live="polite"
+        >
+          0 chars
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
+      >
+        <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          Password Length
+        </div>
+        <div
+          id="length-stat"
+          class="text-sm font-semibold tabular-nums text-gray-900 dark:text-white"
+          aria-live="polite"
+        >
+          0 chars
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Suggestions / Passing State -->
+    <div
+      id="strength-feedback"
+      class="hidden rounded-xl p-2.5 bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20"
+      role="region"
+      aria-labelledby="feedback-heading"
+    >
+      <div
+        id="feedback-heading"
+        class="text-xs font-semibold text-amber-800 dark:text-amber-300 mb-1"
+      >
+        Recommendations
+      </div>
+      <ul
+        id="feedback-list"
+        class="text-xs text-amber-700 dark:text-amber-200/90 space-y-0.5"
+        aria-live="polite"
+      >
+      </ul>
+    </div>
+
+    <div
+      id="strength-passed"
+      class="hidden rounded-xl px-3 py-2.5 bg-accent-50/80 dark:bg-accent-500/10 border border-accent-200/80 dark:border-accent-500/20 flex items-center gap-2"
       aria-live="polite"
     >
-    </ul>
+      <svg
+        class="w-4 h-4 text-accent-600 dark:text-accent-400 flex-shrink-0"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M5 13l4 4L19 7"
+        ></path>
+      </svg>
+      <span class="text-xs font-medium text-accent-800 dark:text-accent-300">
+        All security best practices met.
+      </span>
+    </div>
   </div>
+
+  <!-- Footnote -->
+  <p class="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed pt-2 border-t border-gray-200/60 dark:border-gray-800/80">
+    Estimated offline crack time assumes 1 billion guesses/second on modern GPU hardware.
+  </p>
 </div>
 
 <script>
   import { calculatePasswordStrength } from "../utils/passwordStrength";
 
-  /**
-   * Updates the strength indicator based on password analysis
-   */
+  function getPoolSize(password: string): number {
+    let size = 0;
+    if (/[a-z]/.test(password)) size += 26;
+    if (/[A-Z]/.test(password)) size += 26;
+    if (/[0-9]/.test(password)) size += 10;
+    if (/[^a-zA-Z0-9]/.test(password)) size += 32;
+    return size;
+  }
+
+  const LEVEL_STYLES = {
+    "Very Weak": {
+      bar: "bg-red-500",
+      badge:
+        "bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
+      summary: "Vulnerable to brute force",
+    },
+    Weak: {
+      bar: "bg-orange-500",
+      badge:
+        "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-500/10 dark:text-orange-400 dark:border-orange-500/20",
+      summary: "Easy to guess quickly",
+    },
+    Fair: {
+      bar: "bg-amber-500",
+      badge:
+        "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20",
+      summary: "Moderate protection",
+    },
+    Good: {
+      bar: "bg-secondary-500",
+      badge:
+        "bg-secondary-50 text-secondary-700 border-secondary-200 dark:bg-secondary-500/10 dark:text-secondary-400 dark:border-secondary-500/20",
+      summary: "Solid everyday security",
+    },
+    Strong: {
+      bar: "bg-accent-500",
+      badge:
+        "bg-accent-50 text-accent-700 border-accent-200 dark:bg-accent-500/10 dark:text-accent-400 dark:border-accent-500/20",
+      summary: "High resistance",
+    },
+    "Very Strong": {
+      bar: "bg-emerald-600",
+      badge:
+        "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20",
+      summary: "Maximum protection",
+    },
+  } as const;
+
+  const ALL_BAR_COLORS = Object.values(LEVEL_STYLES).map((s) => s.bar);
+  const BASE_BADGE_CLASS =
+    "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-colors duration-300";
+
   function updateStrengthIndicator(password: string) {
     const result = calculatePasswordStrength(password);
+    const pool = password ? getPoolSize(password) : 0;
+    const entropy = password && pool > 0 ? Math.round(password.length * Math.log2(pool)) : 0;
 
-    // Update elements
     const strengthLevel = document.getElementById("strength-level");
     const strengthBar = document.getElementById("strength-bar");
+    const strengthBarTop = document.getElementById("strength-bar-top");
     const strengthScore = document.getElementById("strength-score");
+    const strengthSummary = document.getElementById("strength-summary");
     const crackTime = document.getElementById("crack-time");
+    const entropyEl = document.getElementById("entropy-value");
+    const poolEl = document.getElementById("pool-size");
+    const lengthEl = document.getElementById("length-stat");
     const feedbackContainer = document.getElementById("strength-feedback");
     const feedbackList = document.getElementById("feedback-list");
+    const passedContainer = document.getElementById("strength-passed");
 
     if (
       !strengthLevel ||
@@ -98,59 +267,53 @@
       return;
     }
 
-    // Update strength level and score
-    strengthLevel.textContent = result.level;
-    strengthScore.textContent = result.score.toString();
-    crackTime.textContent = result.estimatedCrackTime;
+    const style = LEVEL_STYLES[result.level];
 
-    // Update strength bar
-    strengthBar.style.width = `${result.score}%`;
+    strengthLevel.textContent = password ? result.level : "Empty";
+    strengthLevel.className = password
+      ? `${BASE_BADGE_CLASS} ${style.badge}`
+      : `${BASE_BADGE_CLASS} bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700`;
+
+    strengthScore.textContent = result.score.toString();
+    crackTime.textContent = password ? result.estimatedCrackTime : "-";
+    if (strengthSummary) {
+      strengthSummary.textContent = password ? style.summary : "Strength score";
+    }
+    if (entropyEl) entropyEl.textContent = `${entropy} bits`;
+    if (poolEl) poolEl.textContent = `${pool} chars`;
+    if (lengthEl) lengthEl.textContent = `${password.length} chars`;
+
+    [strengthBar, strengthBarTop].forEach((bar) => {
+      if (!bar) return;
+      bar.style.width = `${result.score}%`;
+      bar.classList.remove("bg-gray-300", "dark:bg-gray-700", ...ALL_BAR_COLORS);
+      bar.classList.add(password ? style.bar : "bg-gray-300");
+      if (!password) bar.classList.add("dark:bg-gray-700");
+    });
+
     strengthBar.parentElement?.setAttribute(
       "aria-valuenow",
       result.score.toString()
     );
 
-    // Set bar color based on strength level
-    const barColors = {
-      "Very Weak": "bg-red-500",
-      Weak: "bg-red-400",
-      Fair: "bg-yellow-500",
-      Good: "bg-blue-500",
-      Strong: "bg-green-500",
-      "Very Strong": "bg-green-600",
-    };
-
-    // Remove all color classes
-    Object.values(barColors).forEach((color) => {
-      strengthBar.classList.remove(color);
-    });
-
-    // Add current color class
-    strengthBar.classList.add(barColors[result.level]);
-
-    // Update feedback
-    if (result.feedback.length > 0) {
+    if (password && result.feedback.length > 0) {
       feedbackList.innerHTML = result.feedback
         .map(
           (item) =>
-            `<li class="flex items-start"><span class="text-yellow-500 mr-1" aria-hidden="true">•</span>${item}</li>`
+            `<li class="flex items-start gap-1.5"><span class="text-amber-500 mt-0.5" aria-hidden="true">&bull;</span><span>${item}</span></li>`
         )
         .join("");
       feedbackContainer.classList.remove("hidden");
+      passedContainer?.classList.add("hidden");
+    } else if (password && result.feedback.length === 0) {
+      feedbackContainer.classList.add("hidden");
+      passedContainer?.classList.remove("hidden");
     } else {
       feedbackContainer.classList.add("hidden");
+      passedContainer?.classList.add("hidden");
     }
-
-    // Add animation to the bar
-    strengthBar.classList.add("animate-pulse-subtle");
-    setTimeout(() => {
-      strengthBar.classList.remove("animate-pulse-subtle");
-    }, 1000);
   }
 
-  // Make function globally available
   (window as any).updateStrengthIndicator = updateStrengthIndicator;
-
-  // Initialize with empty password
   updateStrengthIndicator("");
 </script>
