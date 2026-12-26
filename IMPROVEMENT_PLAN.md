@@ -113,9 +113,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
 ### 8. Opción *"Avoid ambiguous characters"* y controles útiles compactos
 - **Archivos:** `src/utils/passwordGenerator.ts`, `src/components/PasswordOptions.astro`, `src/components/PasswordDisplay.astro`
 - **Acciones (manteniendo el ajuste 100vh en escritorio):**
-  - [ ] Añadir toggle compacto **"Avoid ambiguous"** para excluir `0/O`, `1/l/I` y similares (ideal al teclear contraseñas manualmente).
-  - [ ] Añadir botón **Mostrar / Ocultar (ojo)** junto a las acciones de `PasswordDisplay.astro` para privacidad en pantalla compartida o lugares públicos.
-  - [ ] Añadir atajo de teclado no intrusivo para regenerar (p. ej. `Alt + R` o `Ctrl/Cmd + Enter` cuando el foco esté dentro del generador) indicado en el `title` del botón.
+  - [x] Añadir toggle compacto **"Avoid ambiguous"** para excluir `0/O`, `1/l/I` y similares (ideal al teclear contraseñas manualmente).
+  - [x] Añadir botón **Mostrar / Ocultar (ojo)** junto a las acciones de `PasswordDisplay.astro` para privacidad en pantalla compartida o lugares públicos.
+  - [x] Añadir atajo de teclado no intrusivo para regenerar (p. ej. `Alt + R` o `Ctrl/Cmd + Enter` cuando el foco esté dentro del generador) indicado en el `title` del botón.
 
 ### 9. Historial efímero en memoria (RAM) y modo *Passphrase*
 - **Archivos:** `src/components/PasswordGenerator.astro`, nuevo módulo `src/utils/passphraseGenerator.ts` (opcional)

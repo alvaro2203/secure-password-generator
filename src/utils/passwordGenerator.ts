@@ -11,6 +11,7 @@ export interface PasswordOptions {
   includeSpecialChars: boolean;
   includeUppercase: boolean;
   includeLowercase?: boolean; // Always true by default
+  avoidAmbiguous?: boolean;
 }
 
 /**
@@ -22,6 +23,14 @@ export const CHARACTER_SETS = {
   numbers: '0123456789',
   specialChars: '!@#$%^&*()_+-=[]{}|;:,.<>?'
 } as const;
+
+export const AMBIGUOUS_CHARACTERS = '0Oo1lIiL';
+
+function filterAmbiguousCharacters(characters: string): string {
+  return [...characters]
+    .filter((char) => !AMBIGUOUS_CHARACTERS.includes(char))
+    .join('');
+}
 
 const UINT32_RANGE = 0x1_0000_0000; // 2^32
 
@@ -70,14 +79,27 @@ function getSecureRandomInt(max: number): number {
  * Returns the list of active character sets based on the provided options.
  */
 function getActiveCharacterSets(options: PasswordOptions): string[] {
-  const sets: string[] = [CHARACTER_SETS.lowercase]; // Always include lowercase
+  const avoidAmbiguous = options.avoidAmbiguous !== false;
+  const sets: string[] = [
+    avoidAmbiguous
+      ? filterAmbiguousCharacters(CHARACTER_SETS.lowercase)
+      : CHARACTER_SETS.lowercase
+  ]; // Always include lowercase
 
   if (options.includeUppercase) {
-    sets.push(CHARACTER_SETS.uppercase);
+    sets.push(
+      avoidAmbiguous
+        ? filterAmbiguousCharacters(CHARACTER_SETS.uppercase)
+        : CHARACTER_SETS.uppercase
+    );
   }
 
   if (options.includeNumbers) {
-    sets.push(CHARACTER_SETS.numbers);
+    sets.push(
+      avoidAmbiguous
+        ? filterAmbiguousCharacters(CHARACTER_SETS.numbers)
+        : CHARACTER_SETS.numbers
+    );
   }
 
   if (options.includeSpecialChars) {
