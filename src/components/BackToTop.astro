@@ -1,16 +1,19 @@
 ---
 // Back to Top Button Component
-// Floating button that appears when user scrolls down
+// Refined elevated floating button matching the studio card aesthetic
 ---
 
 <button
   id="back-to-top"
-  class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300 opacity-0 invisible translate-y-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+  type="button"
+  class="fixed bottom-6 right-6 z-40 w-10 h-10 flex items-center justify-center rounded-xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-md text-gray-700 dark:text-gray-200 border border-gray-200/90 dark:border-gray-700/90 shadow-lg shadow-slate-900/10 dark:shadow-black/40 hover:text-primary-600 dark:hover:text-primary-400 hover:border-primary-300 dark:hover:border-primary-500/50 transition-all duration-200 opacity-0 invisible translate-y-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-950"
   aria-label="Back to top"
   title="Back to top"
+  data-i18n-aria="backToTop"
+  data-i18n-title="backToTop"
 >
   <svg
-    class="w-6 h-6 mx-auto"
+    class="w-4 h-4"
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -27,43 +30,35 @@
 
 <script>
   function initializeBackToTop() {
-    const backToTopButton = document.getElementById('back-to-top');
+    const backToTopButton = document.getElementById("back-to-top");
     if (!backToTopButton) return;
 
     let isVisible = false;
-    const scrollThreshold = 300; // Show button after scrolling 300px
+    const scrollThreshold = 300;
 
     function toggleButtonVisibility() {
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
       const shouldShow = scrollTop > scrollThreshold;
 
       if (shouldShow && !isVisible) {
-        // Show button
         isVisible = true;
-        backToTopButton.classList.remove('opacity-0', 'invisible', 'translate-y-4');
-        backToTopButton.classList.add('opacity-100', 'visible', 'translate-y-0');
+        backToTopButton.classList.remove("opacity-0", "invisible", "translate-y-4");
+        backToTopButton.classList.add("opacity-100", "visible", "translate-y-0");
       } else if (!shouldShow && isVisible) {
-        // Hide button
         isVisible = false;
-        backToTopButton.classList.remove('opacity-100', 'visible', 'translate-y-0');
-        backToTopButton.classList.add('opacity-0', 'invisible', 'translate-y-4');
+        backToTopButton.classList.remove("opacity-100", "visible", "translate-y-0");
+        backToTopButton.classList.add("opacity-0", "invisible", "translate-y-4");
       }
     }
 
     function scrollToTop() {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-
-      // Add click animation
-      backToTopButton.classList.add('scale-95');
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      backToTopButton.classList.add("scale-95");
       setTimeout(() => {
-        backToTopButton.classList.remove('scale-95');
+        backToTopButton.classList.remove("scale-95");
       }, 150);
     }
 
-    // Listen for scroll events
     let ticking = false;
     function handleScroll() {
       if (!ticking) {
@@ -75,49 +70,27 @@
       }
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Handle button click
-    backToTopButton.addEventListener('click', scrollToTop);
-
-    // Handle keyboard navigation
-    backToTopButton.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        scrollToTop();
-      }
-    });
-
-    // Initial check
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    backToTopButton.addEventListener("click", scrollToTop);
     toggleButtonVisibility();
   }
 
-  // Initialize when DOM is ready
-  document.addEventListener('DOMContentLoaded', initializeBackToTop);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeBackToTop);
+  } else {
+    initializeBackToTop();
+  }
 </script>
 
 <style>
-  /* Ensure smooth transitions */
-  #back-to-top {
-    transition-property: opacity, visibility, transform, background-color, box-shadow;
-  }
-
-  /* Hover animation */
   #back-to-top:hover {
     transform: translateY(-2px);
   }
 
-  /* Active state */
   #back-to-top:active {
     transform: translateY(0) scale(0.95);
   }
 
-  /* Focus state for accessibility */
-  #back-to-top:focus {
-    transform: translateY(-2px);
-  }
-
-  /* Reduce motion for users who prefer it */
   @media (prefers-reduced-motion: reduce) {
     #back-to-top {
       transition-duration: 0.01ms !important;

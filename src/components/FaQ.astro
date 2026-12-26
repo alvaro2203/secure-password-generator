@@ -1,80 +1,273 @@
+---
+// FAQ Section Component
+// Accessible native accordion with high contrast and preserved FAQPage structured data
+---
+
 <section
   id="faq"
-  class="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-purple-900 dark:to-gray-900"
+  class="py-20 sm:py-24 bg-white dark:bg-gray-950 border-t border-gray-200/70 dark:border-gray-800/80"
   itemscope
   itemtype="https://schema.org/FAQPage"
   aria-labelledby="faq-heading"
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold text-center mb-8 text-gray-900 dark:text-white">Frequently Asked Questions</h2>
-    <div class="mt-4 space-y-12">
-      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <h3 itemprop="name" class="font-medium mb-2">What makes a password strong?</h3>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <header class="text-center mb-12">
+      <div
+        class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 border border-primary-200/70 dark:border-primary-500/20 mb-4"
+      >
+        <span data-i18n="faq">FAQ</span>
+      </div>
+      <h2
+        id="faq-heading"
+        class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-3"
+      >
+        <span data-i18n="faqTitle">Frequently Asked Questions</span>
+      </h2>
+      <p class="text-base text-gray-600 dark:text-gray-400">
+        <span data-i18n="faqSubtitle">Quick answers about how your passwords are generated and protected.</span>
+      </p>
+    </header>
+
+    <!-- Accordion List -->
+    <div class="space-y-3">
+      <details
+        open
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            What makes a password strong?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
         <div
+          class="px-5 sm:px-6 pb-5 pt-0"
           itemscope
           itemprop="acceptedAnswer"
           itemtype="https://schema.org/Answer"
         >
-          <p itemprop="text" class="text-gray-400 text-md">
-            A strong password is typically at least 12 characters long and
-            includes a random mix of uppercase and lowercase letters, numbers, and
-            symbols. Our secure password generator ensures maximum strength and
-            randomness to protect your accounts from brute-force attacks.
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            A strong password is typically at least 12–16 characters long and
+            combines a random mix of uppercase and lowercase letters, numbers, and
+            symbols. Our generator uses the Web Crypto API to maximize entropy and
+            protect your accounts against brute-force attacks.
           </p>
         </div>
-      </div>
+      </details>
 
-      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <h3 itemprop="name" class="font-medium mb-2">
-          Is my password sent to any server?
-        </h3>
+      <details
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            Is my password sent to any server?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
         <div
+          class="px-5 sm:px-6 pb-5 pt-0"
           itemscope
           itemprop="acceptedAnswer"
           itemtype="https://schema.org/Answer"
         >
-          <p itemprop="text" class="text-gray-400 text-md">
-            No — our password generator is fully client-side. All passwords are
-            created securely in your browser, and no data is ever transmitted or
-            stored on any server, ensuring total privacy and control.
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            No — the generator is fully client-side. All passwords are created
+            locally in your browser, and no data is ever transmitted or stored on
+            any server, ensuring complete privacy and control.
           </p>
         </div>
-      </div>
+      </details>
 
-      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <h3 itemprop="name" class="font-medium mb-2">
-          Can I use these passwords anywhere?
-        </h3>
+      <details
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            What is the difference between a random password and a passphrase?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
         <div
+          class="px-5 sm:px-6 pb-5 pt-0"
           itemscope
           itemprop="acceptedAnswer"
           itemtype="https://schema.org/Answer"
         >
-          <p itemprop="text" class="text-gray-400 text-md">
-            Yes, the generated passwords are compatible with most websites,
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            A random password combines unpredictable characters and is ideal for
+            accounts that accept symbols and long values. A passphrase joins several
+            random words and can be easier to remember, especially when it uses enough
+            words and a secure, unique combination.
+          </p>
+        </div>
+      </details>
+
+      <details
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            Where and how should I store these passwords?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div
+          class="px-5 sm:px-6 pb-5 pt-0"
+          itemscope
+          itemprop="acceptedAnswer"
+          itemtype="https://schema.org/Answer"
+        >
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Store each unique password in a reputable password manager such as
+            Bitwarden, 1Password, or KeePassXC. Enable multi-factor authentication
+            whenever possible, protect the vault with a strong master password, and
+            avoid saving passwords in plain text or sharing screenshots.
+          </p>
+        </div>
+      </details>
+
+      <details
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            Can I use these passwords anywhere?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div
+          class="px-5 sm:px-6 pb-5 pt-0"
+          itemscope
+          itemprop="acceptedAnswer"
+          itemtype="https://schema.org/Answer"
+        >
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Yes, generated passwords are compatible with most websites,
             applications, and systems. They use standard ASCII characters and
-            follow common password policies for universal usability.
+            align with common password policies for broad usability.
           </p>
         </div>
-      </div>
+      </details>
 
-      <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <h3 itemprop="name" class="font-medium mb-2">
-          Can I generate passwords without symbols or numbers?
-        </h3>
+      <details
+        class="group rounded-2xl bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 open:bg-white dark:open:bg-gray-900 open:border-primary-300/60 dark:open:border-primary-500/30 open:shadow-sm transition-all duration-200"
+        itemscope
+        itemprop="mainEntity"
+        itemtype="https://schema.org/Question"
+      >
+        <summary
+          class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 cursor-pointer list-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 rounded-2xl"
+        >
+          <h3
+            itemprop="name"
+            class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white text-left"
+          >
+            Can I generate passwords without symbols or numbers?
+          </h3>
+          <svg
+            class="w-4 h-4 text-gray-500 dark:text-gray-400 flex-shrink-0 group-open:rotate-180 group-open:text-primary-600 dark:group-open:text-primary-400 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
         <div
+          class="px-5 sm:px-6 pb-5 pt-0"
           itemscope
           itemprop="acceptedAnswer"
           itemtype="https://schema.org/Answer"
         >
-          <p itemprop="text" class="text-gray-400 text-md">
-            Absolutely. Our secure password generator lets you customize your
-            password by including or excluding symbols, numbers, uppercase, and
-            lowercase characters — allowing full flexibility based on your
-            security requirements.
+          <p itemprop="text" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Absolutely. You can customize every password by toggling uppercase
+            letters, numbers, and symbols independently to match any security or
+            site requirement.
           </p>
         </div>
-      </div>
+      </details>
     </div>
   </div>
 </section>

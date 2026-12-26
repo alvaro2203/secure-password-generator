@@ -1,8 +1,8 @@
 /**
  * Password Generation Utility
- * 
- * This module provides secure password generation functionality with customizable options.
- * It uses cryptographically secure random number generation when available.
+ *
+ * Provides cryptographically secure password generation using the Web Crypto API
+ * with rejection sampling (zero modulo bias) and guaranteed character-set inclusion.
  */
 
 export interface PasswordOptions {
@@ -11,86 +11,107 @@ export interface PasswordOptions {
   includeSpecialChars: boolean;
   includeUppercase: boolean;
   includeLowercase?: boolean; // Always true by default
+  avoidAmbiguous?: boolean;
 }
 
 /**
  * Character sets used for password generation
  */
-const CHARACTER_SETS = {
+export const CHARACTER_SETS = {
   lowercase: 'abcdefghijklmnopqrstuvwxyz',
   uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   numbers: '0123456789',
   specialChars: '!@#$%^&*()_+-=[]{}|;:,.<>?'
 } as const;
 
+export const AMBIGUOUS_CHARACTERS = '0Oo1lIiL';
+
+function filterAmbiguousCharacters(characters: string): string {
+  return [...characters]
+    .filter((char) => !AMBIGUOUS_CHARACTERS.includes(char))
+    .join('');
+}
+
+const UINT32_RANGE = 0x1_0000_0000; // 2^32
+
 /**
- * Generates a cryptographically secure random integer between 0 and max-1
- * Falls back to Math.random() if crypto API is not available
+ * Retrieves a Web Crypto API instance capable of getRandomValues().
+ * Throws explicitly instead of falling back to insecure Math.random().
+ */
+function getSecureCrypto(): Crypto {
+  const cryptoApi = globalThis.crypto;
+  if (!cryptoApi || typeof cryptoApi.getRandomValues !== 'function') {
+    throw new Error(
+      'Secure password generation requires the Web Crypto API, which is unavailable in this browser or context.'
+    );
+  }
+  return cryptoApi;
+}
+
+/**
+ * Generates a strictly uniform cryptographically secure integer in [0, max - 1]
+ * using rejection sampling to eliminate modulo bias.
  */
 function getSecureRandomInt(max: number): number {
-  if (typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues) {
-    const array = new Uint32Array(1);
-    window.crypto.getRandomValues(array);
-    return array[0] % max;
+  if (!Number.isInteger(max) || max <= 0 || max > UINT32_RANGE) {
+    throw new RangeError(`max must be an integer between 1 and ${UINT32_RANGE}`);
   }
-  // Fallback for environments without crypto API
-  return Math.floor(Math.random() * max);
+
+  if (max === 1) {
+    return 0;
+  }
+
+  const cryptoApi = getSecureCrypto();
+  const buffer = new Uint32Array(1);
+  // Reject values in the incomplete upper bucket so every remainder occurs equally often
+  const limit = UINT32_RANGE - (UINT32_RANGE % max);
+
+  let randomValue: number;
+  do {
+    cryptoApi.getRandomValues(buffer);
+    randomValue = buffer[0];
+  } while (randomValue >= limit);
+
+  return randomValue % max;
 }
 
 /**
- * Builds the character pool based on selected options
+ * Returns the list of active character sets based on the provided options.
  */
-function buildCharacterPool(options: PasswordOptions): string {
-  let pool = CHARACTER_SETS.lowercase; // Always include lowercase
-  
+function getActiveCharacterSets(options: PasswordOptions): string[] {
+  const avoidAmbiguous = options.avoidAmbiguous !== false;
+  const sets: string[] = [
+    avoidAmbiguous
+      ? filterAmbiguousCharacters(CHARACTER_SETS.lowercase)
+      : CHARACTER_SETS.lowercase
+  ]; // Always include lowercase
+
   if (options.includeUppercase) {
-    pool += CHARACTER_SETS.uppercase;
+    sets.push(
+      avoidAmbiguous
+        ? filterAmbiguousCharacters(CHARACTER_SETS.uppercase)
+        : CHARACTER_SETS.uppercase
+    );
   }
-  
+
   if (options.includeNumbers) {
-    pool += CHARACTER_SETS.numbers;
+    sets.push(
+      avoidAmbiguous
+        ? filterAmbiguousCharacters(CHARACTER_SETS.numbers)
+        : CHARACTER_SETS.numbers
+    );
   }
-  
+
   if (options.includeSpecialChars) {
-    pool += CHARACTER_SETS.specialChars;
+    sets.push(CHARACTER_SETS.specialChars);
   }
-  
-  return pool;
+
+  return sets;
 }
 
 /**
- * Ensures the generated password meets all selected criteria
- * by guaranteeing at least one character from each selected set
- */
-function ensurePasswordCriteria(password: string[], options: PasswordOptions, characterPool: string): string[] {
-  const requiredChars: string[] = [];
-  
-  // Always include at least one lowercase letter
-  requiredChars.push(CHARACTER_SETS.lowercase[getSecureRandomInt(CHARACTER_SETS.lowercase.length)]);
-  
-  if (options.includeUppercase) {
-    requiredChars.push(CHARACTER_SETS.uppercase[getSecureRandomInt(CHARACTER_SETS.uppercase.length)]);
-  }
-  
-  if (options.includeNumbers) {
-    requiredChars.push(CHARACTER_SETS.numbers[getSecureRandomInt(CHARACTER_SETS.numbers.length)]);
-  }
-  
-  if (options.includeSpecialChars) {
-    requiredChars.push(CHARACTER_SETS.specialChars[getSecureRandomInt(CHARACTER_SETS.specialChars.length)]);
-  }
-  
-  // Replace random positions with required characters
-  for (let i = 0; i < requiredChars.length; i++) {
-    const randomIndex = getSecureRandomInt(password.length);
-    password[randomIndex] = requiredChars[i];
-  }
-  
-  return password;
-}
-
-/**
- * Shuffles an array using the Fisher-Yates algorithm with secure random numbers
+ * Shuffles an array in a new copy using the Fisher-Yates algorithm
+ * backed by rejection-sampled CSPRNG indices.
  */
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
@@ -102,63 +123,74 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 /**
- * Generates a secure password based on the provided options
- * 
+ * Generates a cryptographically secure password based on the provided options.
+ *
  * Algorithm:
- * 1. Build character pool from selected options
- * 2. Generate random password of specified length
- * 3. Ensure password meets all criteria by replacing random positions
- * 4. Shuffle the final password for additional security
- * 
- * @param options - Password generation options
- * @returns Generated password string
+ * 1. Collect active character sets and build the combined pool
+ * 2. Pick one guaranteed character from each active set (no positional overwrites)
+ * 3. Fill remaining length uniformly from the combined pool
+ * 4. Shuffle all characters with Fisher-Yates
  */
 export function generatePassword(options: PasswordOptions): string {
-  // Validate input
-  if (options.length < 1) {
+  if (!Number.isInteger(options.length) || options.length < 1) {
     throw new Error('Password length must be at least 1');
   }
-  
+
   if (options.length > 128) {
     throw new Error('Password length cannot exceed 128 characters');
   }
-  
-  // Build character pool based on options
-  const characterPool = buildCharacterPool(options);
-  
-  // Generate initial password
-  const password: string[] = [];
-  for (let i = 0; i < options.length; i++) {
+
+  const activeSets = getActiveCharacterSets(options);
+  const characterPool = activeSets.join('');
+
+  // Pick one required character per enabled set
+  const requiredChars = activeSets.map(
+    (set) => set[getSecureRandomInt(set.length)]
+  );
+
+  // If caller requests fewer chars than active sets (e.g. length 1-3 programmatically),
+  // shuffle the required pool and take only the requested length
+  if (options.length < requiredChars.length) {
+    return shuffleArray(requiredChars).slice(0, options.length).join('');
+  }
+
+  const password: string[] = [...requiredChars];
+
+  // Fill remaining characters uniformly from the full pool
+  for (let i = requiredChars.length; i < options.length; i++) {
     password.push(characterPool[getSecureRandomInt(characterPool.length)]);
   }
-  
-  // Ensure password meets all criteria
-  const validatedPassword = ensurePasswordCriteria(password, options, characterPool);
-  
-  // Shuffle for additional security
-  const shuffledPassword = shuffleArray(validatedPassword);
-  
-  return shuffledPassword.join('');
+
+  // Shuffle so guaranteed characters are uniformly distributed across all positions
+  return shuffleArray(password).join('');
 }
 
 /**
  * Validates password generation options
  */
-export function validatePasswordOptions(options: PasswordOptions): { isValid: boolean; errors: string[] } {
+export function validatePasswordOptions(
+  options: PasswordOptions
+): { isValid: boolean; errors: string[] } {
   const errors: string[] = [];
-  
+
   if (options.length < 4) {
     errors.push('Password length should be at least 4 characters for security');
   }
-  
+
   if (options.length > 128) {
     errors.push('Password length cannot exceed 128 characters');
   }
-  
-  if (!options.includeNumbers && !options.includeSpecialChars && !options.includeUppercase) {
-    errors.push('At least one additional character type should be selected for stronger security');
+
+  if (
+    !options.includeNumbers &&
+    !options.includeSpecialChars &&
+    !options.includeUppercase
+  ) {
+    errors.push(
+      'At least one additional character type should be selected for stronger security'
+    );
   }
-  
+
   return {
     isValid: errors.length === 0,
     errors

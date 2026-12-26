@@ -1,0 +1,22 @@
+---
+export interface Props {
+  locale?: "en" | "es";
+  class?: string;
+}
+
+const { locale = "en", class: className = "" } = Astro.props;
+const alternateUrl = locale === "es" ? "/" : "/es/";
+const label = locale === "es" ? "View this page in English" : "Ver esta página en español";
+---
+
+<a
+  href={alternateUrl}
+  class:list={[
+    "inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-medium bg-white/90 dark:bg-gray-900/90 text-gray-700 dark:text-gray-300 border border-gray-200/80 dark:border-gray-800 shadow-sm hover:border-primary-300 dark:hover:border-primary-500/50 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500",
+    className,
+  ]}
+  aria-label={label}
+  title={label}
+>
+  {locale === "es" ? "EN" : "ES"}
+</a>

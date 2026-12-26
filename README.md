@@ -26,16 +26,16 @@ git clone https://github.com/your-username/secure-password-generator.git
 cd secure-password-generator
 
 # Install dependencies
-npm install
+pnpm install --frozen-lockfile
 
 # Run the development server
-npm run dev
+pnpm dev
 ```
 
 ## 📦 Build for Production
 
 ```bash
-npm run build
+pnpm build
 ```
 
 ## 📄 License

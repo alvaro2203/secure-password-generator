@@ -15,10 +15,15 @@ export interface ClipboardResult {
  * Falls back to legacy method if Clipboard API is not available
  */
 export async function copyToClipboard(text: string): Promise<ClipboardResult> {
+  const isSpanish = document.documentElement?.dataset.locale === 'es';
+  const noText = isSpanish ? 'No hay texto que copiar' : 'No text to copy';
+  const copied = isSpanish ? '¡Contraseña copiada al portapapeles!' : 'Password copied to clipboard!';
+  const failed = isSpanish ? 'No se pudo copiar al portapapeles' : 'Failed to copy to clipboard';
+
   if (!text) {
     return {
       success: false,
-      message: 'No text to copy'
+      message: noText
     };
   }
   
@@ -28,7 +33,7 @@ export async function copyToClipboard(text: string): Promise<ClipboardResult> {
       await navigator.clipboard.writeText(text);
       return {
         success: true,
-        message: 'Password copied to clipboard!'
+        message: copied
       };
     } catch (error) {
       console.warn('Clipboard API failed, trying fallback method:', error);
@@ -42,7 +47,7 @@ export async function copyToClipboard(text: string): Promise<ClipboardResult> {
   } catch (error) {
     return {
       success: false,
-      message: 'Failed to copy to clipboard'
+      message: failed
     };
   }
 }
@@ -52,6 +57,7 @@ export async function copyToClipboard(text: string): Promise<ClipboardResult> {
  */
 function copyTextFallback(text: string): Promise<ClipboardResult> {
   return new Promise((resolve) => {
+    const isSpanish = document.documentElement?.dataset.locale === 'es';
     const textArea = document.createElement('textarea');
     textArea.value = text;
     
@@ -75,18 +81,18 @@ function copyTextFallback(text: string): Promise<ClipboardResult> {
       if (successful) {
         resolve({
           success: true,
-          message: 'Password copied to clipboard!'
+          message: isSpanish ? '¡Contraseña copiada al portapapeles!' : 'Password copied to clipboard!'
         });
       } else {
         resolve({
           success: false,
-          message: 'Failed to copy to clipboard'
+          message: isSpanish ? 'No se pudo copiar al portapapeles' : 'Failed to copy to clipboard'
         });
       }
     } catch (error) {
       resolve({
         success: false,
-        message: 'Failed to copy to clipboard'
+        message: isSpanish ? 'No se pudo copiar al portapapeles' : 'Failed to copy to clipboard'
       });
     } finally {
       document.body.removeChild(textArea);

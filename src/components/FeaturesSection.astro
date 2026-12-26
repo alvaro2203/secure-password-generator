@@ -1,180 +1,202 @@
 ---
 // Features Section Component
-// Highlights key features of the password generator
+// Highlights key features with a restrained, cohesive studio aesthetic
 ---
 
 <section
   id="features"
-  class="py-20 bg-white dark:bg-gray-800"
+  class="py-20 sm:py-24 bg-white dark:bg-gray-950 border-t border-gray-200/70 dark:border-gray-800/80"
   aria-labelledby="features-heading"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
-    <div class="text-center mb-16">
+    <header class="text-center max-w-2xl mx-auto mb-14">
+      <div
+        class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-primary-700 dark:text-primary-400 bg-primary-50 dark:bg-primary-500/10 border border-primary-200/70 dark:border-primary-500/20 mb-4"
+      >
+        <span data-i18n="features">Features</span>
+      </div>
       <h2
         id="features-heading"
-        class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4"
+        class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4"
       >
-        Why Choose Our Password Generator?
+        Built for security, privacy, and speed
       </h2>
-      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-        Built with security, privacy, and usability in mind. Generate strong passwords 
-        with complete confidence in your data protection.
+      <p class="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+        Every detail is engineered to help you create stronger credentials without
+        compromising usability or sending data anywhere.
       </p>
-    </div>
+    </header>
 
     <!-- Features Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Feature 1: One-click Copy -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            One-Click Password Copy
-          </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Feature 1: Cryptographically Secure -->
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-200/60 dark:border-accent-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Instantly copy generated passwords to your clipboard with a single click. 
-          Works seamlessly across all modern browsers with visual confirmation.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          Cryptographically Secure
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          Uses the Web Crypto API for high-entropy random generation, ensuring
+          every password is unpredictable and resistant to brute-force attacks.
         </p>
       </article>
 
-      <!-- Feature 2: Cryptographically Secure -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            Cryptographically Secure Generation
-          </h3>
+      <!-- Feature 2: Client-Side Logic -->
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-200/60 dark:border-primary-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Uses the Web Crypto API for true random number generation, ensuring maximum 
-          entropy and unpredictability in every password created.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          100% Client-Side Privacy
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          All generation happens locally in your browser memory. Zero network
+          requests, zero logs, and full offline capability once loaded.
         </p>
       </article>
 
-      <!-- Feature 3: Fully Client-Side -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            Fully Client-Side Logic
-          </h3>
+      <!-- Feature 3: One-Click Copy -->
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-secondary-50 dark:bg-secondary-500/10 text-secondary-600 dark:text-secondary-400 border border-secondary-200/60 dark:border-secondary-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Your passwords never leave your device. All generation happens locally in your 
-          browser with zero data transmission to any server.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          One-Click Clipboard Copy
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          Copy passwords instantly with clear visual confirmation, or click inside
+          the field to navigate and inspect individual characters.
         </p>
       </article>
 
       <!-- Feature 4: Customizable Options -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            Customizable Length & Characters
-          </h3>
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-200/60 dark:border-primary-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Control password length (4-128 characters) and choose from uppercase, lowercase, 
-          numbers, and special characters to meet any security requirement.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          Flexible Presets & Rules
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          Fine-tune length from 4 to 128 characters, toggle character sets, or
+          switch between Simple, Balanced, Strong, and Maximum presets in one tap.
         </p>
       </article>
 
-      <!-- Feature 5: Accessible Design -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            Accessible & Responsive Design
-          </h3>
+      <!-- Feature 5: Strength Analysis -->
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-secondary-50 dark:bg-secondary-500/10 text-secondary-600 dark:text-secondary-400 border border-secondary-200/60 dark:border-secondary-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          WCAG compliant interface with full keyboard navigation, screen reader support, 
-          and responsive design that works perfectly on all devices.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          Real-Time Strength Metrics
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          Inspect score, entropy in bits, character pool size, and estimated
+          offline crack time with actionable feedback as you adjust settings.
         </p>
       </article>
 
-      <!-- Feature 6: Password Strength Analysis -->
-      <article class="group bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 hover:scale-105">
-        <div class="flex items-center mb-4">
-          <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-          <h3 class="ml-4 text-xl font-semibold text-gray-900 dark:text-white">
-            Real-Time Strength Analysis
-          </h3>
+      <!-- Feature 6: Accessible & Responsive -->
+      <article
+        class="group rounded-2xl p-6 bg-slate-50/70 dark:bg-gray-900/70 border border-gray-200/80 dark:border-gray-800 hover:border-primary-300/80 dark:hover:border-primary-500/40 hover:bg-white dark:hover:bg-gray-900 hover:shadow-lg hover:shadow-slate-900/[0.04] dark:hover:shadow-black/30 transition-all duration-200"
+      >
+        <div
+          class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-200/60 dark:border-accent-500/20 flex items-center justify-center mb-4"
+          aria-hidden="true"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
         </div>
-        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-          Get instant feedback on password strength with detailed analysis, crack time 
-          estimates, and suggestions for improvement.
+        <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">
+          Accessible & Responsive
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          Full keyboard navigation, clear focus states, screen-reader labels,
+          and dark/light/system theme support tuned for every viewport size.
         </p>
       </article>
     </div>
 
-    <!-- Additional Benefits -->
-    <div class="mt-16 bg-gradient-to-r from-primary-50 to-secondary-50 dark:from-gray-700 dark:to-gray-600 rounded-2xl p-8">
-      <div class="text-center mb-8">
-        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-          Additional Benefits
-        </h3>
-        <p class="text-gray-600 dark:text-gray-300">
-          Everything you need for secure password management
-        </p>
-      </div>
-      
-      <div class="grid gap-6 justify-center grid-cols-[repeat(auto-fit,_minmax(250px,_1fr))]">
-        <div class="text-center">
-          <div class="inline-flex items-center justify-center w-12 h-12 bg-white dark:bg-gray-800 rounded-full mb-3 shadow-md">
-            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <!-- Compact Highlights Bar -->
+    <div
+      class="mt-10 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-slate-50/70 dark:bg-gray-900/50 px-6 py-5"
+    >
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gray-200/80 dark:divide-gray-800">
+        <div class="flex items-center gap-3 pt-1 sm:pt-0">
+          <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 text-primary-600 dark:text-primary-400 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </div>
-          <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Lightning Fast</h4>
-          <p class="text-sm text-gray-600 dark:text-gray-300">Instant password generation</p>
+          <div>
+            <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Instant Generation</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Zero latency, updates live</p>
+          </div>
         </div>
-        
-        <div class="text-center">
-          <div class="inline-flex items-center justify-center w-12 h-12 bg-white dark:bg-gray-800 rounded-full mb-3 shadow-md">
-            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+
+        <div class="flex items-center gap-3 pt-5 sm:pt-0 sm:pl-6">
+          <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 text-secondary-600 dark:text-secondary-400 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
             </svg>
           </div>
-          <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Mobile Ready</h4>
-          <p class="text-sm text-gray-600 dark:text-gray-300">Perfect on any device</p>
+          <div>
+            <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Mobile Ready</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">Clean layout on every screen</p>
+          </div>
         </div>
-        
-        <div class="text-center">
-          <div class="inline-flex items-center justify-center w-12 h-12 bg-white dark:bg-gray-800 rounded-full mb-3 shadow-md">
-            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+
+        <div class="flex items-center gap-3 pt-5 sm:pt-0 sm:pl-6">
+          <div class="flex-shrink-0 w-9 h-9 rounded-lg bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 text-accent-600 dark:text-accent-400 flex items-center justify-center" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
           </div>
-          <h4 class="font-semibold text-gray-900 dark:text-white mb-1">Free Forever</h4>
-          <p class="text-sm text-gray-600 dark:text-gray-300">No hidden costs</p>
+          <div>
+            <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Free & Open</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-400">No sign-up, no tracking</p>
+          </div>
         </div>
       </div>
     </div>

@@ -93,11 +93,11 @@ export function initializeTheme(): void {
 export function getThemeDisplayName(theme: Theme): string {
   switch (theme) {
     case 'light':
-      return 'Light';
+      return typeof document !== 'undefined' && document.documentElement.dataset.locale === 'es' ? 'Claro' : 'Light';
     case 'dark':
-      return 'Dark';
+      return typeof document !== 'undefined' && document.documentElement.dataset.locale === 'es' ? 'Oscuro' : 'Dark';
     case 'system':
-      return 'System';
+      return typeof document !== 'undefined' && document.documentElement.dataset.locale === 'es' ? 'Sistema' : 'System';
     default:
       return 'System';
   }
