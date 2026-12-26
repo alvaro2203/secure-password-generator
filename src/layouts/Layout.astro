@@ -112,6 +112,29 @@ const {
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.webmanifest" />
 
+    <!-- Apply saved or system theme before first paint to prevent theme flash -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem("password-generator-theme");
+          var theme =
+            stored === "light" || stored === "dark" || stored === "system"
+              ? stored
+              : "system";
+          var resolved =
+            theme === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : theme;
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(resolved);
+        } catch (e) {
+          // Ignore storage access errors in restricted browsing contexts
+        }
+      })();
+    </script>
+
     <!-- Prevent indexing of development builds -->
     <!-- <meta name="robots" content="noindex, nofollow" /> -->
   </head>
@@ -122,14 +145,6 @@ const {
     <Analytics />
     <!-- Global Scripts -->
     <script>
-      // Prevent Flash of Unstyled Content (FOUC)
-      document.documentElement.classList.add("loading");
-
-      // Remove loading class after page loads
-      window.addEventListener("load", () => {
-        document.documentElement.classList.remove("loading");
-      });
-
       // Enhanced focus management for accessibility
       document.addEventListener("keydown", (e) => {
         if (e.key === "Tab") {
@@ -145,15 +160,6 @@ const {
 </html>
 
 <style is:global>
-  /* Loading state styles */
-  .loading {
-    opacity: 0;
-  }
-
-  .loading body {
-    visibility: hidden;
-  }
-
   /* Enhanced focus styles for accessibility */
   .user-is-tabbing *:focus {
     outline: 2px solid #8b5cf6 !important;

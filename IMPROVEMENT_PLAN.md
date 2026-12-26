@@ -51,8 +51,8 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - El script añade `class="loading"` (`opacity: 0; visibility: hidden;`) a `<html>` y solo la retira en `window.load`. Si un recurso externo (como Google Fonts) tarda o falla sin conexión, toda la web permanece invisible.
   - `initializeTheme()` se ejecuta en un módulo del `<body>`, causando un destello claro→oscuro al recargar con tema oscuro guardado.
 - **Acciones:**
-  - [ ] Eliminar la clase `loading` que oculta todo el documento hasta `window.load`.
-  - [ ] Añadir un pequeño script inline síncrono en `<head>` que lea `localStorage.getItem('password-generator-theme')` (o `prefers-color-scheme`) y aplique `.dark` / `.light` antes del primer pintado.
+  - [x] Eliminar la clase `loading` que oculta todo el documento hasta `window.load`.
+  - [x] Añadir un pequeño script inline síncrono en `<head>` que lea `localStorage.getItem('password-generator-theme')` (o `prefers-color-scheme`) y aplique `.dark` / `.light` antes del primer pintado.
 - **Criterio de aceptación:** Al recargar en modo oscuro o con red lenta/offline, la página se muestra de inmediato y con el tema correcto sin parpadeos.
 
 ---
