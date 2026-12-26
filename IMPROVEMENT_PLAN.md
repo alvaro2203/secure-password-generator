@@ -88,10 +88,10 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - Faltan iconos PNG (`192×192`, `512×512`) y `apple-touch-icon` para compatibilidad completa en iOS/Android.
   - `public/sitemap.xml` tiene `<lastmod>2025-04-27</lastmod>` fijo y desactualizado.
 - **Acciones:**
-  - [ ] Generar e incluir `/og-image.jpg` y `/twitter-image.jpg` (1200×630) reflejando el diseño actual.
-  - [ ] Añadir iconos PNG (`192×192`, `512×512`) y `apple-touch-icon.png` (180×180), y enlazarlos en `Layout.astro` y `manifest.webmanifest`.
-  - [ ] Añadir `/screenshot-wide.jpg` y `/screenshot-narrow.jpg` reales o eliminar esas entradas de `manifest.webmanifest` hasta crearlas.
-  - [ ] Actualizar `lastmod` en `public/sitemap.xml` o automatizarlo con `@astrojs/sitemap`.
+  - [x] Generar e incluir `/og-image.jpg` y `/twitter-image.jpg` (1200×630) reflejando el diseño actual.
+  - [x] Añadir iconos PNG (`192×192`, `512×512`) y `apple-touch-icon.png` (180×180), y enlazarlos en `Layout.astro` y `manifest.webmanifest`.
+  - [x] Añadir `/screenshot-wide.jpg` y `/screenshot-narrow.jpg` reales o eliminar esas entradas de `manifest.webmanifest` hasta crearlas.
+  - [x] Actualizar `lastmod` en `public/sitemap.xml` o automatizarlo con `@astrojs/sitemap`.
 - **Criterio de aceptación:** Ningún `<link>`, meta tag Open Graph/Twitter ni entrada del manifest devuelve `404`.
 
 ---
