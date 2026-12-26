@@ -75,9 +75,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
 - **Archivo:** `src/components/PasswordDisplay.astro`
 - **Problema detectado:** En contraseñas largas (32–128 caracteres) ya se puede navegar y desplazarse con cursor, flechas y rueda del ratón, pero no hay señal visual de que existen más caracteres fuera del área visible.
 - **Acciones:**
-  - [ ] Añadir degradados sutiles (*edge fade*) en los bordes izquierdo y derecho del contenedor de `#password-visual`, visibles solo cuando `scrollLeft > 0` (izquierda) o `scrollLeft + clientWidth < scrollWidth` (derecha).
-  - [ ] Mantener `pointer-events-none` en los degradados para no bloquear la selección de texto ni el cursor.
-  - [ ] Recalcular al generar, redimensionar ventana (`resize`) y hacer scroll.
+  - [x] Añadir degradados sutiles (*edge fade*) en los bordes izquierdo y derecho del contenedor de `#password-visual`, visibles solo cuando `scrollLeft > 0` (izquierda) o `scrollLeft + clientWidth < scrollWidth` (derecha).
+  - [x] Mantener `pointer-events-none` en los degradados para no bloquear la selección de texto ni el cursor.
+  - [x] Recalcular al generar, redimensionar ventana (`resize`) y hacer scroll.
 - **Criterio de aceptación:** El usuario distingue al instante si la contraseña continúa hacia la izquierda o derecha sin alterar el ancho ni bloquear la navegación.
 
 ### 6. Corregir activos inexistentes de SEO y PWA
