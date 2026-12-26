@@ -80,7 +80,10 @@
     closeBtn.type = "button";
     closeBtn.className =
       "flex-shrink-0 p-1 rounded-lg text-gray-400 hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500";
-    closeBtn.setAttribute("aria-label", "Close notification");
+    closeBtn.setAttribute(
+      "aria-label",
+      (window as any).translations?.closeNotification ?? "Close notification"
+    );
     closeBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
     closeBtn.addEventListener("click", () => closeToast(toastId));
     toast.appendChild(closeBtn);

@@ -11,7 +11,7 @@
         id="results-heading"
         class="text-base font-semibold text-gray-900 dark:text-white"
       >
-        Security Analysis
+        <span data-i18n="securityAnalysis">Security Analysis</span>
       </h2>
       <span
         id="strength-level"
@@ -45,7 +45,7 @@
           id="strength-summary"
           class="text-xs font-medium text-gray-500 dark:text-gray-400"
         >
-          Strength score
+          <span data-i18n="strengthScore">Strength score</span>
         </span>
       </div>
 
@@ -74,7 +74,7 @@
         class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
       >
         <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
-          Crack Time
+          <span data-i18n="crackTime">Crack Time</span>
         </div>
         <div
           id="crack-time"
@@ -89,7 +89,7 @@
         class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
       >
         <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
-          Entropy
+          <span data-i18n="entropy">Entropy</span>
         </div>
         <div
           id="entropy-value"
@@ -104,7 +104,7 @@
         class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
       >
         <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
-          Character Pool
+          <span data-i18n="characterPool">Character Pool</span>
         </div>
         <div
           id="pool-size"
@@ -119,7 +119,7 @@
         class="rounded-xl p-2.5 bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800"
       >
         <div class="text-[11px] font-medium text-gray-500 dark:text-gray-400">
-          Password Length
+          <span data-i18n="passwordLength">Password Length</span>
         </div>
         <div
           id="length-stat"
@@ -142,7 +142,7 @@
         id="feedback-heading"
         class="text-xs font-semibold text-amber-800 dark:text-amber-300 mb-1"
       >
-        Recommendations
+        <span data-i18n="recommendations">Recommendations</span>
       </div>
       <ul
         id="feedback-list"
@@ -172,14 +172,14 @@
         ></path>
       </svg>
       <span class="text-xs font-medium text-accent-800 dark:text-accent-300">
-        All security best practices met.
+        <span data-i18n="allBestPractices">All security best practices met.</span>
       </span>
     </div>
   </div>
 
   <!-- Footnote -->
   <p class="text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed pt-2 border-t border-gray-200/60 dark:border-gray-800/80">
-    Estimated offline crack time assumes 1 billion guesses/second on modern GPU hardware.
+    <span data-i18n="crackTimeFootnote">Estimated offline crack time assumes 1 billion guesses/second on modern GPU hardware.</span>
   </p>
 </div>
 
@@ -231,6 +231,27 @@
 
   function updateStrengthIndicator(password: string) {
     const result = calculatePasswordStrength(password);
+    const isSpanish = document.documentElement.dataset.locale === "es";
+    const levelLabels: Record<string, string> = isSpanish
+      ? {
+          "Very Weak": "Muy débil",
+          Weak: "Débil",
+          Fair: "Aceptable",
+          Good: "Buena",
+          Strong: "Fuerte",
+          "Very Strong": "Muy fuerte",
+        }
+      : {};
+    const summaryLabels: Record<string, string> = isSpanish
+      ? {
+          "Vulnerable to brute force": "Vulnerable a fuerza bruta",
+          "Easy to guess quickly": "Fácil de adivinar rápidamente",
+          "Moderate protection": "Protección moderada",
+          "Solid everyday security": "Buena seguridad diaria",
+          "High resistance": "Alta resistencia",
+          "Maximum protection": "Máxima protección",
+        }
+      : {};
 
     const strengthLevel = document.getElementById("strength-level");
     const strengthBar = document.getElementById("strength-bar");
@@ -258,19 +279,37 @@
 
     const style = LEVEL_STYLES[result.level];
 
-    strengthLevel.textContent = password ? result.level : "Empty";
+    strengthLevel.textContent = password
+      ? levelLabels[result.level] ?? result.level
+      : isSpanish
+        ? "Vacío"
+        : "Empty";
     strengthLevel.className = password
       ? `${BASE_BADGE_CLASS} ${style.badge}`
       : `${BASE_BADGE_CLASS} bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700`;
 
     strengthScore.textContent = result.score.toString();
-    crackTime.textContent = password ? result.estimatedCrackTime : "-";
+    let translatedCrackTime = result.estimatedCrackTime;
+    if (isSpanish) {
+      translatedCrackTime = translatedCrackTime
+        .replace("Less than 1 minute", "Menos de 1 minuto")
+        .replace("Centuries", "Siglos")
+        .replace(/(\d+) minutes$/, "$1 minutos")
+        .replace(/(\d+) hours$/, "$1 horas")
+        .replace(/(\d+) days$/, "$1 días")
+        .replace(/(\d+) years$/, "$1 años");
+    }
+    crackTime.textContent = password ? translatedCrackTime : "-";
     if (strengthSummary) {
-      strengthSummary.textContent = password ? style.summary : "Strength score";
+      strengthSummary.textContent = password
+        ? summaryLabels[style.summary] ?? style.summary
+        : isSpanish
+          ? "Puntuación de fortaleza"
+          : "Strength score";
     }
     if (entropyEl) entropyEl.textContent = `${result.entropy} bits`;
-    if (poolEl) poolEl.textContent = `${result.charsetSize} chars`;
-    if (lengthEl) lengthEl.textContent = `${password.length} chars`;
+    if (poolEl) poolEl.textContent = isSpanish ? `${result.charsetSize} caracteres` : `${result.charsetSize} chars`;
+    if (lengthEl) lengthEl.textContent = isSpanish ? `${password.length} caracteres` : `${password.length} chars`;
 
     [strengthBar, strengthBarTop].forEach((bar) => {
       if (!bar) return;
@@ -286,10 +325,24 @@
     );
 
     if (password && result.feedback.length > 0) {
+      const feedbackLabels: Record<string, string> = isSpanish
+        ? {
+            "Use at least 8 characters": "Usa al menos 8 caracteres",
+            "Add lowercase letters": "Añade letras minúsculas",
+            "Add uppercase letters": "Añade letras mayúsculas",
+            "Add numbers": "Añade números",
+            "Add special characters": "Añade caracteres especiales",
+            "Consider using 12+ characters": "Considera usar al menos 12 caracteres",
+            "Avoid repeated characters": "Evita caracteres repetidos",
+            "Avoid alphabetical sequences": "Evita secuencias alfabéticas",
+            "Avoid numerical sequences": "Evita secuencias numéricas",
+            "Avoid keyboard patterns": "Evita patrones de teclado",
+          }
+        : {};
       feedbackList.innerHTML = result.feedback
         .map(
           (item) =>
-            `<li class="flex items-start gap-1.5"><span class="text-amber-500 mt-0.5" aria-hidden="true">&bull;</span><span>${item}</span></li>`
+            `<li class="flex items-start gap-1.5"><span class="text-amber-500 mt-0.5" aria-hidden="true">&bull;</span><span>${feedbackLabels[item] ?? item}</span></li>`
         )
         .join("");
       feedbackContainer.classList.remove("hidden");

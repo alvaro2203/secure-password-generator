@@ -139,8 +139,8 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
 ### 11. Internacionalización ligera (`EN / ES`)
 - **Archivos:** `src/pages/index.astro` (y opcionalmente `src/pages/es/index.astro` o diccionario i18n en `src/i18n/`)
 - **Acciones:**
-  - [ ] Decidir si mantener la web 100% en inglés o añadir soporte nativo `EN / ES` mediante rutas estáticas (`/`, `/es/`) con `hreflang` y selector discreto junto a `ThemeToggle`.
-  - [ ] Asegurar que `lang` en `<html>`, metadatos SEO, `FAQPage` y mensajes de toast coincidan con el idioma activo.
+  - [x] Decidir si mantener la web 100% en inglés o añadir soporte nativo `EN / ES` mediante rutas estáticas (`/`, `/es/`) con `hreflang` y selector discreto junto a `ThemeToggle`.
+  - [x] Asegurar que `lang` en `<html>`, metadatos SEO, `FAQPage` y mensajes de toast coincidan con el idioma activo.
 
 ---
 

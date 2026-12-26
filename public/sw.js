@@ -1,6 +1,7 @@
 const CACHE_NAME = "secure-password-generator-v1";
 const APP_SHELL = [
   "/",
+  "/es/",
   "/manifest.webmanifest",
   "/favicon.svg",
   "/apple-touch-icon.png",

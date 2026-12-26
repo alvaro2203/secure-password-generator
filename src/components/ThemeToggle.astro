@@ -69,7 +69,7 @@ const { class: className = "" } = Astro.props;
     ></path>
   </svg>
 
-  <span data-theme-label class="hidden sm:inline leading-none">Theme</span>
+  <span data-theme-label class="hidden sm:inline leading-none" data-i18n="theme">Theme</span>
 </button>
 
 <script>
@@ -101,7 +101,10 @@ const { class: className = "" } = Astro.props;
           label.textContent = displayName;
         }
 
-        const ariaText = `Theme: ${displayName}. Click to cycle theme.`;
+        const isSpanish = document.documentElement.dataset.locale === "es";
+        const ariaText = isSpanish
+          ? `Tema: ${displayName}. Haz clic para cambiar el tema.`
+          : `Theme: ${displayName}. Click to cycle theme.`;
         button.setAttribute("aria-label", ariaText);
         button.setAttribute("title", ariaText);
       });
