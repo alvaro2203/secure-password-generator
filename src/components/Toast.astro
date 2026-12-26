@@ -6,9 +6,7 @@
 <div
   id="toast-container"
   class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-full max-w-sm px-4 pointer-events-none"
-  role="status"
   aria-live="polite"
-  aria-atomic="true"
 >
 </div>
 
@@ -62,6 +60,7 @@
     const toast = document.createElement("div");
     toast.id = toastId;
     toast.setAttribute("role", type === "error" ? "alert" : "status");
+    toast.setAttribute("aria-atomic", "true");
     toast.className = `pointer-events-auto flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border ${style.border} shadow-lg shadow-slate-900/10 dark:shadow-black/40 opacity-0 -translate-y-2 scale-[0.98] transition-all duration-200 ease-out`;
 
     if (showIcon) {

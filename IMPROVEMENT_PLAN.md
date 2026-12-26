@@ -66,9 +66,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - `<main id="main-content">` no tiene `tabindex="-1"`, por lo que el enlace *"Skip to main content"* puede no trasladar el foco en todos los navegadores.
   - En `Toast.astro`, `#toast-container` tiene `role="status" aria-live="polite" aria-atomic="true"` mientras cada toast hijo también define `role="status"` o `role="alert"`, lo que puede provocar lecturas duplicadas o repetir toasts anteriores.
 - **Acciones:**
-  - [ ] Reemplazar `.user-is-tabbing *:focus` + sus listeners JS en `Layout.astro` por reglas limpias `:focus-visible`.
-  - [ ] Añadir `tabindex="-1"` y `focus:outline-none` a `<main id="main-content">` en `index.astro`.
-  - [ ] Dejar `aria-live` sin `aria-atomic="true"` en `#toast-container` (o gestionar el `role` únicamente en cada notificación individual).
+  - [x] Reemplazar `.user-is-tabbing *:focus` + sus listeners JS en `Layout.astro` por reglas limpias `:focus-visible`.
+  - [x] Añadir `tabindex="-1"` y `focus:outline-none` a `<main id="main-content">` en `index.astro`.
+  - [x] Dejar `aria-live` sin `aria-atomic="true"` en `#toast-container` (o gestionar el `role` únicamente en cada notificación individual).
 - **Criterio de aceptación:** Navegación completa con `Tab`, salto al contenido principal funcional y anuncios únicos en lector de pantalla al copiar o generar.
 
 ### 5. Indicador visual de scroll horizontal en el campo de contraseña

@@ -143,27 +143,14 @@ const {
   >
     <slot />
     <Analytics />
-    <!-- Global Scripts -->
-    <script>
-      // Enhanced focus management for accessibility
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Tab") {
-          document.body.classList.add("user-is-tabbing");
-        }
-      });
-
-      document.addEventListener("mousedown", () => {
-        document.body.classList.remove("user-is-tabbing");
-      });
-    </script>
   </body>
 </html>
 
 <style is:global>
-  /* Enhanced focus styles for accessibility */
-  .user-is-tabbing *:focus {
-    outline: 2px solid #8b5cf6 !important;
-    outline-offset: 2px !important;
+  /* Clean keyboard focus fallback without overriding component focus-visible rings */
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
   }
 
   /* Smooth scrolling */
