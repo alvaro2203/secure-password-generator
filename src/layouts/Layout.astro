@@ -1,5 +1,6 @@
 ---
 import Analytics from "@vercel/analytics/astro";
+import "@fontsource-variable/inter";
 export interface Props {
   title?: string;
   description?: string;
@@ -104,14 +105,6 @@ const {
       }
     </script>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     <!-- Theme Color -->
     <meta name="theme-color" content="#8B5CF6" />
     <meta name="msapplication-TileColor" content="#8B5CF6" />
@@ -141,6 +134,14 @@ const {
           // Ignore storage access errors in restricted browsing contexts
         }
       })();
+    </script>
+
+    <script is:inline>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
     </script>
 
     <!-- Prevent indexing of development builds -->

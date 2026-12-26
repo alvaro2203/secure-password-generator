@@ -132,8 +132,8 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
 - **Archivos:** `src/layouts/Layout.astro`, `public/sw.js` (nuevo), fuentes locales en `public/fonts/` o `@fontsource/inter`
 - **Problema detectado:** Hoy la app funciona sin red una vez cargada, pero no se puede recargar offline ni conservar la fuente `Inter` (que viene de Google Fonts CDN).
 - **Acciones:**
-  - [ ] Embeber `Inter` localmente (p. ej. `@fontsource-variable/inter` o `.woff2` en `public/fonts/`) y eliminar peticiones externas a Google Fonts (mejora también la privacidad).
-  - [ ] Registrar un Service Worker ligero para cachear HTML, CSS, JS y fuentes tras la primera carga.
+  - [x] Embeber `Inter` localmente (p. ej. `@fontsource-variable/inter` o `.woff2` en `public/fonts/`) y eliminar peticiones externas a Google Fonts (mejora también la privacidad).
+  - [x] Registrar un Service Worker ligero para cachear HTML, CSS, JS y fuentes tras la primera carga.
 - **Criterio de aceptación:** Con DevTools en modo *Offline*, la app recarga completa y genera contraseñas con la misma tipografía.
 
 ### 11. Internacionalización ligera (`EN / ES`)

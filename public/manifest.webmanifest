@@ -3,6 +3,8 @@
   "short_name": "PasswordGen",
   "description": "Generate cryptographically secure passwords with customizable options",
   "start_url": "/",
+  "scope": "/",
+  "id": "/",
   "display": "standalone",
   "background_color": "#8B5CF6",
   "theme_color": "#8B5CF6",
