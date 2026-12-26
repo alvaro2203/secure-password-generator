@@ -120,9 +120,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
 ### 9. Historial efímero en memoria (RAM) y modo *Passphrase*
 - **Archivos:** `src/components/PasswordGenerator.astro`, nuevo módulo `src/utils/passphraseGenerator.ts` (opcional)
 - **Acciones:**
-  - [ ] **Historial solo en sesión (RAM, nunca `localStorage`):** icono discreto de reloj que abra un popover con las últimas 5 contraseñas generadas en la pestaña actual, con botón de copiar individual y acción *Clear*.
-  - [ ] **Selector `Password | Passphrase`:** pestaña compacta en la cabecera de la tarjeta para generar frases de paso (4–6 palabras aleatorias con separador `-`, opción de capitalizar y añadir número), usando una wordlist local auditada (tipo EFF Short Wordlist).
-  - [ ] **(Opcional) Generación por lotes:** desplegable o modal sencillo para generar 5–10 contraseñas a la vez sin afectar la altura del generador principal.
+  - [x] **Historial solo en sesión (RAM, nunca `localStorage`):** icono discreto de reloj que abra un popover con las últimas 5 contraseñas generadas en la pestaña actual, con botón de copiar individual y acción *Clear*.
+  - [x] **Selector `Password | Passphrase`:** pestaña compacta en la cabecera de la tarjeta para generar frases de paso (4–6 palabras aleatorias con separador `-`, opción de capitalizar y añadir número), usando una wordlist local auditada (tipo EFF Short Wordlist).
+  - [x] **(Opcional) Generación por lotes:** desplegable o modal sencillo para generar 5–10 contraseñas a la vez sin afectar la altura del generador principal.
 
 ---
 
