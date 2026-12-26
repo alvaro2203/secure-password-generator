@@ -104,9 +104,9 @@ Plan priorizado (de **P0 crítica** a **P3 evolución**) basado en el análisis 
   - Quedan carpetas residuales de instalaciones mixtas (`.ignored_astro`, `.ignored_tailwindcss`, etc.), similares al conflicto previo de `cookie@1.0.2`.
   - `HowItWorksSection.astro` menciona el fallback a `Math.random()`, que dejará de existir tras el punto 1.
 - **Acciones:**
-  - [ ] Ejecutar reinstalación limpia: `Remove-Item -Recurse -Force node_modules; pnpm install` y verificar `pnpm build`.
-  - [ ] Actualizar el bloque *Technical Implementation Details* de `HowItWorksSection.astro` para documentar *rejection sampling* y sin fallback inseguro.
-  - [ ] Añadir 2 preguntas de alto valor a `FaQ.astro` (manteniendo `FAQPage` microdata):
+  - [x] Ejecutar reinstalación limpia: `Remove-Item -Recurse -Force node_modules; pnpm install` y verificar `pnpm build`.
+  - [x] Actualizar el bloque *Technical Implementation Details* de `HowItWorksSection.astro` para documentar *rejection sampling* y sin fallback inseguro.
+  - [x] Añadir 2 preguntas de alto valor a `FaQ.astro` (manteniendo `FAQPage` microdata):
     - *¿Qué diferencia hay entre una contraseña aleatoria y una passphrase?*
     - *¿Dónde y cómo debería guardar estas contraseñas?* (recomendando gestores como Bitwarden, 1Password o KeePassXC).
 
